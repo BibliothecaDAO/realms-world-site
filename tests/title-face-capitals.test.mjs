@@ -5,11 +5,11 @@ import { join } from "node:path";
 
 const ROOT = process.cwd();
 
-// IM Fell English SC (titles) and Cinzel (labels and buttons) draw lowercase as small capitals: mixed-case text shows a
+// Realms Letterpress SC (titles) and Cinzel (labels and buttons) draw lowercase as small capitals: mixed-case text shows a
 // capital, then small capitals. Everything set in either face is shown in full capitals, by CSS, so the source keeps its
 // case and screen readers read words. Markup reaches each face through one class that carries the capitals.
 const FACES = [
-  { name: "Title face", pattern: /--font-title|--realm-font-title|IM Fell English/, themeKey: "--font-title", className: "realm-title", rules: [".realm-title", ".lore-chronicle h1"] },
+  { name: "Title face", pattern: /--font-title|--realm-font-title|Realms Letterpress SC/, themeKey: "--font-title", className: "realm-title", rules: [".realm-title", ".lore-chronicle h1"] },
   { name: "UI face", pattern: /--font-ui|Cinzel/, themeKey: "--font-ui", className: "realm-label", rules: [".realm-label", ".lore-chronicle .topbar nav"] },
 ];
 
