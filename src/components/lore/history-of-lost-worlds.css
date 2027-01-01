@@ -73,7 +73,7 @@
 .lore-chronicle h3,
 .lore-chronicle .wordmark,
 .lore-chronicle .chapter-label > p {
-  font-family: var(--font-title, "IM Fell English SC", Georgia, serif);
+  font-family: var(--font-title, "Realms Letterpress SC", Georgia, serif);
   font-weight: 400;
   text-transform: uppercase;
   text-wrap: balance;

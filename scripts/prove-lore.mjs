@@ -43,10 +43,10 @@ try {
       assert.equal(await page.locator(".lore-chronicle h1").textContent(), "A History of Lost Worlds");
       await page.evaluate(() => document.fonts.ready);
       const fonts = await page.evaluate(() => [...document.fonts]
-        .filter((font) => ["Exo 2 Local", "Cinzel Local", "IM Fell English SC", "Realms Titling"].includes(font.family.replaceAll('"', "")))
+        .filter((font) => ["Exo 2 Local", "Cinzel Local", "Realms Letterpress SC", "Realms Titling"].includes(font.family.replaceAll('"', "")))
         .filter((font) => font.status === "loaded")
         .map((font) => font.family.replaceAll('"', "")));
-      for (const family of ["Exo 2 Local", "Cinzel Local", "IM Fell English SC", "Realms Titling"]) {
+      for (const family of ["Exo 2 Local", "Cinzel Local", "Realms Letterpress SC", "Realms Titling"]) {
         assert.ok(fonts.includes(family), `${family} must load without Google Fonts`);
       }
       await page.screenshot({ path: resolve(output, `${name}-hero.png`) });
