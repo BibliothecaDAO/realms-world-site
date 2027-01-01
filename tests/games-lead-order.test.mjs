@@ -12,7 +12,7 @@ import { games, gameStatusText, pagePlayNowUrl, pickGames, playNowUrl, showsLive
 
 const ROOT = process.cwd();
 const APP_ENTRY = "virtual:site-render-test-app";
-const FRONTIER_LABEL = "Season 1: coming soon";
+const FRONTIER_LABEL = "Season 2: launching January 2027";
 const FRONTIER_ART = "/games/frontier/settlement-at-dawn.webp";
 const BLITZ_ART = "/games/blitz/soldiers-in-rain.webp";
 const ETERNUM_ART = "/games/realms-eternum/alpine-war-council.webp";
@@ -614,7 +614,7 @@ test("Only Frontier has a status label, and other games keep their status", () =
   }
 });
 
-test("The hero states the approved position, and no page names a year after 2026", () => {
+test("The hero states the approved position, and only Frontier's season label names a year after 2026", () => {
   const hero = between(pages.home, 'id="hero"', 'id="games"');
   const laterYear = /\b20(2[7-9]|[3-9]\d)\b/;
 
@@ -624,12 +624,15 @@ test("The hero states the approved position, and no page names a year after 2026
     ),
     "Expected the approved paragraph in the hero"
   );
+  const labelCount = { home: 1, games: 1, frontier: 2 };
   for (const [name, html] of Object.entries(pages)) {
-    assert.doesNotMatch(html, laterYear, `Expected no later year on ${name}`);
+    const parts = html.split(`>${FRONTIER_LABEL}<`);
+    assert.equal(parts.length - 1, labelCount[name] ?? 0, `Unexpected count of Frontier's label on ${name}`);
+    assert.doesNotMatch(parts.join("><"), laterYear, `Expected no later year on ${name} outside the label`);
   }
-  for (const path of ["src/data/games.ts", "src/components/game/FrontierGuide.tsx"]) {
-    assert.doesNotMatch(read(path), laterYear, `Expected no later year in ${path}`);
-  }
+  // A string pattern replaces one match, so the label is exempt once, where Frontier sets it.
+  assert.doesNotMatch(read("src/data/games.ts").replace(`statusLabel: "${FRONTIER_LABEL}"`, ""), laterYear, "Expected no later year in games.ts outside the label");
+  assert.doesNotMatch(read("src/components/game/FrontierGuide.tsx"), laterYear, "Expected no later year in FrontierGuide.tsx");
 });
 
 test("Every header shows the lettered Realms mark at 64 px, scrolled or not, and the old crown and blurb stay gone", () => {
